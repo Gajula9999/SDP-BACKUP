@@ -9,6 +9,10 @@ RUN npm run build
 
 # Stage 2: Serve production
 FROM nginx:alpine
+
+# Add this line to fix React Router 404 issues
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
