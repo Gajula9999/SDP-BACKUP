@@ -1,0 +1,41 @@
+services:
+  mysqldb:
+    image: mysql:8
+    container_name: mysqldb-sdp
+    environment:
+      MYSQL_ROOT_PASSWORD: docker
+      MYSQL_DATABASE: sdpdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - goticket-network
+
+  backend:
+    image: bpardhasaradhi7/goticket-backend:latest
+    container_name: goticket-backend
+    ports:
+      - "2222:2309"
+    depends_on:
+      - mysqldb
+    restart: on-failure
+    networks:
+      - goticket-network
+
+  frontend:
+    image: bpardhasaradhi7/goticket-frontend:latest
+    container_name: goticket-frontend
+    ports:
+      - "5172:80"
+    depends_on:
+      - backend
+    restart: on-failure
+    networks:
+      - goticket-network
+
+volumes:
+  mysql_data:
+
+networks:
+  goticket-network:
