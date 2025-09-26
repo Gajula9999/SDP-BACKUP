@@ -10,10 +10,10 @@ services:
     volumes:
       - mysql_data:/var/lib/mysql
     networks:
-      - goticket-network
+      - goticketsdp-network
 
   backend:
-    image: bpardhasaradhi7/goticket-backend:latest
+    image: bpardhasaradhi7/goticketsdp-backend:latest
     container_name: goticket-backend
     ports:
       - "2222:2309"
@@ -21,10 +21,10 @@ services:
       - mysqldb
     restart: on-failure
     networks:
-      - goticket-network
+      - goticketsdp-network
 
   frontend:
-    image: bpardhasaradhi7/goticket-frontend:latest
+    image: bpardhasaradhi7/goticketsdp-frontend:latest
     container_name: goticket-frontend
     ports:
       - "5172:80"
@@ -32,10 +32,10 @@ services:
       - backend
     restart: on-failure
     networks:
-      - goticket-network
+      - goticketsdp-network
 
 volumes:
   mysql_data:
 
 networks:
-  goticket-network:
+  goticketsdp-network:
