@@ -19,6 +19,7 @@ import ManagerProfilePage from "./pages/ManagerProfilePage";
 import ManagerCreateEvent from "./pages/ManagerCreateEvent"; 
 import UserBookEvent from "./pages/UserBookEvent";
 import ManagerManageEvent from "./pages/ManagerManageEvent";
+import HomePage from './pages/HomePage';
 
 const AppContent = () => {
   const { user, loading } = useAuth();
@@ -35,7 +36,7 @@ const AppContent = () => {
           <Route path="/landing" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage/>} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/logout" element={<LogoutPage />} />
+          <Route path="/logout" element={<HomePage />} />
           
           {/* User Dashboard - FIXED: Removed UserBookEvent from here */}
           <Route
