@@ -14,7 +14,7 @@ services:
 
   backend:
     image: bpardhasaradhi7/goticketsdp-backend:latest
-    container_name: goticket-backend
+    container_name: goticketsdp-backend
     ports:
       - "2222:2309"
     depends_on:
@@ -25,7 +25,7 @@ services:
 
   frontend:
     image: bpardhasaradhi7/goticketsdp-frontend:latest
-    container_name: goticket-frontend
+    container_name: goticketsdp-frontend
     ports:
       - "5172:80"
     depends_on:
