@@ -57,7 +57,7 @@ public class AdminController {
     // 🔹 Health-check or confirmation route
     @GetMapping("/check")
     public ResponseEntity<String> checkExecution() {
-        return ResponseEntity.ok("🚀 Backend is running fine!");
+        return ResponseEntity.ok("🚀 Backend is running fine! 🚀");
     }
 
 }
