@@ -30,3 +30,8 @@ export const getAllUsers = async () => {
   const response = await api.get("/api/users");
   return response.data;
 };
+
+export const getUserByEmail = async (email) => {
+  const response = await api.get(`/api/users/by-email`, { params: { email } });
+  return response.data;
+};
