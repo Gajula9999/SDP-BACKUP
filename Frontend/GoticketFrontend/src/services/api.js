@@ -1,5 +1,6 @@
 import axios from 'axios';
-import config from './config';
+// Change this line to go up one directory level:
+import config from '../config';  // Go up from services/ to src/
 
 const api = axios.create({
   baseURL: config.BACKEND_URL,
