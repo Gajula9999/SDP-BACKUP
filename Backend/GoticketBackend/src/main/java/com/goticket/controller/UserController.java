@@ -50,7 +50,7 @@ public class UserController {
     public ResponseEntity<?> getUserByEmail(@RequestParam("email") String email) {
         try {
             User user = userService.getUserByEmail(email)
-            .orElseThrow(() -> new RuntimeException("User not found"));
+            .orElseThrow(() -> new RuntimeException("User not foundd"));
             return ResponseEntity.ok(user);
         } catch (RuntimeException e) {
             Map<String, String> error = new HashMap<>();
