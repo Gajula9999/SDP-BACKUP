@@ -36,7 +36,7 @@ const AppContent = () => {
           <Route path="/landing" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage/>} />
           <Route path="/register" element={<RegisterPage />} />
-          <Route path="/logout" element={<HomePage />} />
+          <Route path="/logout" element={<LoginPage />} />
           
           {/* User Dashboard - FIXED: Removed UserBookEvent from here */}
           <Route

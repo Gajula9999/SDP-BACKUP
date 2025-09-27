@@ -45,6 +45,20 @@ public class UserController {
         }
     }
 
+    // Get user by email - matches /api/users/by-email?email=someone@example.com
+    @GetMapping("/by-email")
+    public ResponseEntity<?> getUserByEmail(@RequestParam("email") String email) {
+        try {
+            User user = userService.getUserByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+            return ResponseEntity.ok(user);
+        } catch (RuntimeException e) {
+            Map<String, String> error = new HashMap<>();
+            error.put("error", e.getMessage());
+            return ResponseEntity.status(404).body(error);
+        }
+    }
+
     // Update user by id (only if id is a number)
     @PutMapping("/{id:[0-9]+}")
     public ResponseEntity<?> updateUser(@PathVariable Long id, @RequestBody User updatedUser) {
