@@ -2,6 +2,7 @@
 FROM node:20-alpine AS build
 WORKDIR /app
 
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 # Instead of package*.json, try being more specific
 COPY package.json ./
 # If you have package-lock.json, include it
