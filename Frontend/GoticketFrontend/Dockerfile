@@ -2,7 +2,11 @@
 FROM node:20-alpine AS build
 WORKDIR /app
 
-COPY package*.json ./
+# Instead of package*.json, try being more specific
+COPY package.json ./
+# If you have package-lock.json, include it
+COPY package-lock.json ./
+RUN npm cache clean --force
 RUN npm install
 COPY . .
 RUN npm run build
