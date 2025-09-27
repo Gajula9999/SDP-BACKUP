@@ -28,10 +28,10 @@ const RegisterPage = () => {
     };
 
     try {
-      // This call will now correctly use your config.js URL
-      await api.post('/auth/register', userData);
+      // ✅ Corrected endpoint: now includes /api
+      await api.post('/api/auth/register', userData);
 
-      // 🔹 Fetch the new user by email and store in localStorage for profile update by ID
+      // This call is already correct
       const userRes = await api.get(`/api/users/by-email?email=${email}`);
       localStorage.setItem('user', JSON.stringify(userRes.data));
 

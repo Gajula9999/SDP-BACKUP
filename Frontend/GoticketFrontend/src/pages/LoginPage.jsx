@@ -10,14 +10,14 @@ const LoginPage = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const { login, user } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   // 🔹 Auto-redirect once user is set in context
   useEffect(() => {
     console.log("🔍 LoginPage - Current user:", user);
     console.log("🔍 LoginPage - User role:", user?.role);
-    
+
     if (user?.role === "ADMIN") {
       console.log("🔄 Redirecting to admin dashboard");
       navigate("/admin");
@@ -41,32 +41,46 @@ const LoginPage = () => {
 
     try {
       console.log("🔄 Starting login process...");
-      
-      // Use your auth context login
-      await login(credentials);
-      
+
+      // 🔹 Use axios to directly call /api/auth/login on your backend
+      const loginRes = await axios.post(
+        `${config.BACKEND_URL}/api/auth/login`,
+        credentials
+      );
+
+      // Store the token in localStorage, if returned
+      if (loginRes.data?.token) {
+        localStorage.setItem("token", loginRes.data.token);
+      }
+
       // 🔹 Fetch user by email and store in localStorage
       console.log("🔄 Fetching user data by email:", credentials.email);
-      
-      // Use your backend API structure
-      const userRes = await axios.get(`${config.BACKEND_URL}/api/users/by-email`, {
-        params: { email: credentials.email }
-      });
-      
+
+      const userRes = await axios.get(
+        `${config.BACKEND_URL}/api/users/by-email`,
+        {
+          params: { email: credentials.email },
+          headers: {
+            Authorization: loginRes.data?.token
+              ? `Bearer ${loginRes.data.token}`
+              : undefined,
+          },
+        }
+      );
+
       console.log("✅ User data received:", userRes.data);
       console.log("✅ User role:", userRes.data.role);
-      
+
       // Store complete user data in localStorage
-      localStorage.setItem('user', JSON.stringify(userRes.data));
-      localStorage.setItem('userId', userRes.data.id.toString());
-      localStorage.setItem('userRole', userRes.data.role);
-      
-      console.log("✅ User data stored in localStorage");
-      
+      localStorage.setItem("user", JSON.stringify(userRes.data));
+      localStorage.setItem("userId", userRes.data.id.toString());
+      localStorage.setItem("userRole", userRes.data.role);
+
       // Navigation happens in useEffect once user is updated
+      window.location.reload(); // Optionally reload to update AuthContext
     } catch (err) {
       console.error("❌ Login error:", err);
-      
+
       if (err.response?.status === 404) {
         setError("User not found. Please check your email.");
       } else if (err.response?.status === 401) {
@@ -84,6 +98,7 @@ const LoginPage = () => {
   };
 
   return (
+    // ... (UI code is unchanged) ...
     <div style={{
       minHeight: '100vh',
       display: 'flex',

@@ -1,8 +1,8 @@
 import axios from 'axios';
-import config from '../config';
+import config from './config';
 
 const api = axios.create({
-  baseURL: `${config.BACKEND_URL}`,
+  baseURL: config.BACKEND_URL,
 });
 
 api.interceptors.request.use(
@@ -13,9 +13,7 @@ api.interceptors.request.use(
     }
     return config;
   },
-  (error) => {
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 export default api;
